@@ -1,7 +1,8 @@
 
 const API_URL = location.protocol === "file:"
     ? "http://127.0.0.1:8001"
-    : "/api";
+    : "https://mebelshop-ylod.onrender.com";
+
 
 // ==========================================
 // 1. НАСТРОЙКИ И ИЗОБРАЖЕНИЯ
