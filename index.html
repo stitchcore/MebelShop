@@ -1,0 +1,380 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Кухиња — магазин кухонной техники</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ШАПКА САЙТА -->
+    <header>
+        <div class="container">
+
+            <a href="index.html" class="logo">Кухиња</a>
+
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="catalog.html">Товар</a>
+                <a href="check.html">Подбор по размерам</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ГЛАВНЫЙ БАННЕР -->
+        <section class="hero">
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <p class="subtitle">
+                        КУХОННАЯ ТЕХНИКА ДЛЯ ВАШЕГО ДОМА
+                    </p>
+
+                    <h1>
+                        Техника, которая точно подойдет вашей кухне
+                    </h1>
+
+                    <p>
+                        Выбирайте встраиваемую кухонную технику
+                        по характеристикам и размерам.
+                        Проверьте, подойдет ли выбранная модель
+                        прямо на сайте.
+                    </p>
+
+                    <a href="catalog.html" class="button">
+                        Перейти в каталог
+                    </a>
+
+                </div>
+
+                <div class="hero-promo">
+                    <img src="images/Sale.png"
+                         alt="Скидка 10 процентов на первый заказ">
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- РЕГИСТРАЦИЯ И АВТОРИЗАЦИЯ -->
+        <section class="auth-section" id="authSection">
+            <div class="container">
+
+                <h2>Личный кабинет</h2>
+
+                <p>
+                    Зарегистрируйтесь или войдите,
+                    чтобы пользоваться возможностями магазина.
+                </p>
+
+                <div class="auth-forms">
+
+                    <!-- ФОРМА ВХОДА -->
+                    <div class="auth-card" id="loginCard">
+
+                        <h3>Вход</h3>
+
+                        <form id="loginForm">
+
+                            <label for="loginEmail">
+                                Электронная почта
+                            </label>
+
+                            <input type="email"
+                                   id="loginEmail"
+                                   name="email"
+                                   placeholder="Введите email"
+                                   required>
+
+                            <label for="loginPassword">
+                                Пароль
+                            </label>
+
+                            <input type="password"
+                                   id="loginPassword"
+                                   name="password"
+                                   placeholder="Введите пароль"
+                                   required>
+
+                            <button type="submit" class="button">
+                                Войти
+                            </button>
+
+                            <p id="loginMessage" role="status"></p>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- ФОРМА РЕГИСТРАЦИИ -->
+                    <div class="auth-card" id="registerCard">
+
+                        <h3>Регистрация</h3>
+
+                        <form id="registerForm">
+
+                            <label for="registerUsername">
+                                Имя пользователя
+                            </label>
+
+                            <input type="text"
+                                   id="registerUsername"
+                                   name="username"
+                                   placeholder="Введите имя"
+                                   minlength="2"
+                                   required>
+
+                            <label for="registerEmail">
+                                Электронная почта
+                            </label>
+
+                            <input type="email"
+                                   id="registerEmail"
+                                   name="email"
+                                   placeholder="Введите email"
+                                   required>
+
+                            <label for="registerPassword">
+                                Пароль
+                            </label>
+
+                            <input type="password"
+                                   id="registerPassword"
+                                   name="password"
+                                   placeholder="Минимум 8 символов"
+                                   minlength="8"
+                                   required>
+
+                            <button type="submit" class="button">
+                                Зарегистрироваться
+                            </button>
+
+                            <p id="registerMessage" role="status"></p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ЛИЧНЫЙ КАБИНЕТ ПОСЛЕ ВХОДА -->
+                <div id="profileSection" hidden>
+
+                    <h3>
+                        Добро пожаловать,
+                        <span id="profileUsername"></span>!
+                    </h3>
+
+                    <p>
+                        Вы вошли в личный кабинет магазина «Кухиња».
+                    </p>
+
+                    <p>
+                        Электронная почта:
+                        <span id="profileEmail"></span>
+                    </p>
+
+                    <h3>Мои сравнения</h3>
+
+                    <div id="userComparisons">
+                        Пока нет сохранённых сравнений.
+                    </div>
+
+                    <button type="button"
+                            class="button"
+                            id="logoutButton">
+                        Выйти из аккаунта
+                    </button>
+
+                    <p id="profileMessage" role="status"></p>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- КУРС ВАЛЮТ -->
+        <section class="currency-section">
+            <div class="container">
+
+                <h2>Курс валют</h2>
+
+                <div class="currency-card">
+
+                    <div class="currency-info">
+
+                        <span class="currency-name">
+                            Евро (EUR)
+                        </span>
+
+                        <span class="currency-description">
+                            Официальный курс к российскому рублю
+                        </span>
+
+                    </div>
+
+                    <div class="currency-value">
+
+                        <span id="exchangeRate">
+                            Загружаем курс...
+                        </span>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ПОПУЛЯРНЫЕ ТОВАРЫ -->
+        <section class="popular">
+            <div class="container">
+
+                <h2>Популярная техника</h2>
+
+                <div class="product-grid" id="popularProducts">
+                    <!-- Товары загружаются с сервера -->
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ПРЕИМУЩЕСТВА МАГАЗИНА -->
+        <section class="about">
+            <div class="container">
+
+                <h2>Почему выбирают нас?</h2>
+
+                <div class="features">
+
+                    <article>
+
+                        <h3>Большой выбор</h3>
+
+                        <p>
+                            Духовые шкафы, варочные панели,
+                            холодильники, посудомоечные машины
+                            и другая кухонная техника.
+                        </p>
+
+                    </article>
+
+
+                    <article>
+
+                        <h3>Точные размеры</h3>
+
+                        <p>
+                            Для каждой модели указаны основные
+                            габариты и параметры встраивания.
+                        </p>
+
+                    </article>
+
+
+                    <article>
+
+                        <h3>Проверка габаритов</h3>
+
+                        <p>
+                            Сравните размеры техники с размерами
+                            ниши на вашей кухне.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- КАК ПОДОБРАТЬ ТЕХНИКУ -->
+        <section class="about">
+            <div class="container">
+
+                <h2>Как подобрать технику?</h2>
+
+                <div class="features">
+
+                    <article>
+
+                        <h3>1. Измерьте нишу</h3>
+
+                        <p>
+                            Узнайте ширину, высоту и глубину
+                            места, куда будет устанавливаться техника.
+                        </p>
+
+                    </article>
+
+
+                    <article>
+
+                        <h3>2. Выберите модель</h3>
+
+                        <p>
+                            Найдите подходящую технику
+                            на нашем сайте.
+                        </p>
+
+                    </article>
+
+
+                    <article>
+
+                        <h3>3. Проверьте размеры</h3>
+
+                        <p>
+                            Сравните габариты выбранной модели
+                            с размерами вашей ниши.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+
+            <p>© 2026 «Кухиња»</p>
+
+            <p>
+                Кухонная техника, которая подходит именно вам
+            </p>
+
+        </div>
+    </footer>
+
+
+    <!-- ПОДКЛЮЧЕНИЕ JAVASCRIPT -->
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — Кухиња</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Кухиња</a>
+
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="product.html?id=oven-1">Товар</a>
+                <a href="check.html">Подбор по размерам</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Вступительный блок -->
+    <section class="catalog-intro">
+        <div class="container">
+            <p class="subtitle">ВЫБЕРИТЕ ТЕХНИКУ ДЛЯ ВАШЕЙ КУХНИ</p>
+
+            <h1>Каталог кухонной техники</h1>
+
+            <p>
+                Найдите подходящую модель по категории,
+                цене и габаритам.
+            </p>
+        </div>
+    </section>
+
+    <!-- Основная часть каталога -->
+    <main class="catalog-section">
+        <div class="container">
+
+            <div class="catalog-layout">
+
+                <!-- Боковая панель фильтров -->
+                <aside class="catalog-sidebar">
+
+                    <h2>Фильтры</h2>
+
+                    <div class="filter-group">
+                        <button type="button" id="resetFilters" class="button">
+                            Сбросить
+                        </button>
+                    </div>
+
+                    <div class="filter-group">
+                        <p>Категория</p>
+
+                        <label>
+                            <input type="radio" name="category"
+                                   value="all" checked>
+                            Все товары
+                        </label>
+
+                        <label>
+                            <input type="radio" name="category"
+                                   value="oven">
+                            Духовые шкафы
+                        </label>
+
+                        <label>
+                            <input type="radio" name="category"
+                                   value="dishwasher">
+                            Посудомоечные машины
+                        </label>
+
+                        <label>
+                            <input type="radio" name="category"
+                                   value="hob">
+                            Варочные панели
+                        </label>
+
+                        <label>
+                            <input type="radio" name="category"
+                                   value="fridge">
+                            Холодильники
+                        </label>
+
+                        <label>
+                            <input type="radio" name="category"
+                                   value="microwave">
+                            Микроволновые печи
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="maxPrice">
+                            Максимальная цена
+                        </label>
+
+                        <input type="range"
+                               id="maxPrice"
+                               min="15000"
+                               max="100000"
+                               step="1000"
+                               value="100000">
+
+                        <p id="priceValue">100 000 ₽</p>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="maxWidth">
+                            Максимальная ширина
+                        </label>
+
+                        <select id="maxWidth">
+                            <option value="any">Любая ширина</option>
+                            <option value="45">До 45 см</option>
+                            <option value="60">До 60 см</option>
+                        </select>
+                    </div>
+
+                </aside>
+
+                <!-- Список товаров -->
+                <section class="catalog-products">
+
+                    <div class="catalog-top">
+                        <h2>Все товары</h2>
+
+                        <select id="sortSelect">
+                            <option value="default">По умолчанию</option>
+                            <option value="asc">Сначала дешевле</option>
+                            <option value="desc">Сначала дороже</option>
+                        </select>
+                    </div>
+
+                    <p id="productsCount">
+                        Найдено товаров: 0
+                    </p>
+
+                    <div id="productGrid" class="catalog-grid">
+                        <!-- Товары добавляются через JavaScript -->
+                    </div>
+
+                    <p id="emptyMessage" hidden>
+                        По выбранным параметрам товары не найдены.
+                    </p>
+
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Кухиња — магазин кухонной техники</p>
+        </div>
+    </footer>
+
+    <!-- Подключение JavaScript -->
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
