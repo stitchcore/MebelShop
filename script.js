@@ -534,10 +534,10 @@ async function loadProfile() {
             headers: getAuthHeaders()
         });
 
-        const authSection = document.getElementById("authSection");
+        const authForms = document.querySelector("#authSection .auth-forms");
         const profileSection = document.getElementById("profileSection");
 
-        if (authSection) authSection.style.display = "none";
+        if (authForms) authForms.style.display = "none";
         if (profileSection) {
             profileSection.hidden = false;
             profileSection.style.display = "block";
@@ -557,16 +557,16 @@ async function loadProfile() {
 }
 
 function showAuthForms() {
-    const authSection = document.getElementById("authSection");
+    const authForms = document.querySelector("#authSection .auth-forms");
     const profileSection = document.getElementById("profileSection");
 
-    if (authSection) authSection.style.display = "block";
+    if (authForms) authForms.style.display = "flex";
+
     if (profileSection) {
         profileSection.style.display = "none";
         profileSection.hidden = true;
     }
 }
-
 // ==========================================
 // 13. ВЫХОД
 // ==========================================
