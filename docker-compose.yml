@@ -1,3 +1,4 @@
+
 services:
   backend:
     build:
@@ -5,7 +6,7 @@ services:
       dockerfile: Dockerfile
     container_name: mebelshop-backend
     environment:
-      DATABASE_URL: sqlite:////data/shop.db
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/shop.db}
       CORS_ORIGINS: ${CORS_ORIGINS:-*}
     volumes:
       - shop_data:/data
