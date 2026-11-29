@@ -2365,3 +2365,42 @@ button {
     }
 }
 
+/* Финальное исправление личного кабинета */
+#authSection .auth-forms {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 30px;
+    align-items: start;
+    width: 100%;
+}
+
+#authSection #loginCard,
+#authSection #registerCard {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#authSection .auth-card form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+#authSection .auth-card input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#authSection .auth-card button {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+    #authSection .auth-forms {
+        grid-template-columns: 1fr !important;
+    }
+}
