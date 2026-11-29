@@ -752,3 +752,73 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     loadCurrency();
 });
+
+/* ==========================================
+   ЛИЧНЫЙ КАБИНЕТ
+========================================== */
+
+#authSection [hidden] {
+    display: none !important;
+}
+
+#profileSection {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto 0;
+    padding: 30px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+#profileSection h3 {
+    margin: 0 0 18px;
+}
+
+#profileSection p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+#userComparisons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+#userComparisons .comparison-card {
+    padding: 18px;
+    background: #f7f7f7;
+    border-radius: 12px;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+#userComparisons .comparison-card h3 {
+    margin-bottom: 12px;
+}
+
+#profileSection #logoutButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 12px 26px;
+    min-height: 44px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    #profileSection {
+        padding: 20px 15px;
+    }
+
+    #profileSection #logoutButton {
+        width: 100%;
+    }
+}
+
