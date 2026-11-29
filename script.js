@@ -583,16 +583,13 @@ function showAuthForms() {
     const authForms = document.querySelector("#authSection .auth-forms");
     const profileSection = document.getElementById("profileSection");
 
-    if (authForms) {
-        authForms.style.display = "flex";
-    }
+    if (authForms) authForms.style.display = "grid";
 
     if (profileSection) {
         profileSection.style.display = "none";
         profileSection.hidden = true;
     }
 }
-
 
 // ==========================================
 // 13. ВЫХОД ИЗ АККАУНТА
