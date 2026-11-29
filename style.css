@@ -1,4 +1,4 @@
-﻿```css
+﻿
 /* ОСНОВНЫЕ НАСТРОЙКИ*/
 * {
     box-sizing: border-box;
@@ -441,7 +441,7 @@ footer {
     }
 }
 
-```
+
 /*СТРАНИЦА КОНТАКТОВ*/
 .contacts-page {
     padding: 35px 20px 60px;
