@@ -2298,3 +2298,70 @@ button {
         width: 100%;
     }
 }
+
+
+/* Исправление форм входа и регистрации */
+
+.auth-forms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    align-items: start;
+    width: 100%;
+}
+
+.auth-card {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #e5e0d9;
+    border-radius: 12px;
+}
+
+.auth-card form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+
+.auth-card form label {
+    display: block;
+    margin: 8px 0 2px;
+    font-weight: 600;
+}
+
+.auth-card form input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #ded7ce;
+    border-radius: 7px;
+    background: #fff;
+    font: inherit;
+}
+
+.auth-card form button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 12px;
+    padding: 13px 18px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.auth-card form p {
+    margin: 5px 0;
+}
+
+@media (max-width: 700px) {
+    .auth-forms {
+        grid-template-columns: 1fr;
+    }
+}
+
