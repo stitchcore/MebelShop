@@ -2387,3 +2387,11 @@ button {
         grid-template-columns: 1fr !important;
     }
 }
+/* Нижний отступ под блоком авторизации */
+.auth-section {
+    padding-bottom: 60px !important;
+}
+
+.auth-section .auth-forms {
+    margin-bottom: 0;
+}
