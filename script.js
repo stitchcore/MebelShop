@@ -1,4 +1,3 @@
-
 const API_URL = location.protocol === "file:"
     ? "http://127.0.0.1:8001"
     : "https://mebelshop-ylod.onrender.com";
@@ -336,8 +335,6 @@ function initCatalogFilters() {
         });
     }
 }
-
-
 // ==========================================
 // 8. СТРАНИЦА ОТДЕЛЬНОГО ТОВАРА
 // ==========================================
@@ -534,8 +531,6 @@ function initLogin() {
         }
     });
 }
-
-
 // ==========================================
 // 12. ЛИЧНЫЙ КАБИНЕТ
 // ==========================================
@@ -555,12 +550,11 @@ async function loadProfile() {
         });
 
         if (authForms) {
-            authForms.style.display = "none";
+            authForms.hidden = true;
         }
 
         if (profileSection) {
             profileSection.hidden = false;
-            profileSection.style.display = "block";
         }
 
         const username = document.getElementById("profileUsername");
@@ -573,7 +567,6 @@ async function loadProfile() {
 
     } catch (error) {
         console.error("Ошибка загрузки профиля:", error);
-
         localStorage.removeItem("access_token");
         showAuthForms();
     }
@@ -583,13 +576,15 @@ function showAuthForms() {
     const authForms = document.querySelector("#authSection .auth-forms");
     const profileSection = document.getElementById("profileSection");
 
-    if (authForms) authForms.style.display = "grid";
+    if (authForms) {
+        authForms.hidden = false;
+    }
 
     if (profileSection) {
-        profileSection.style.display = "none";
         profileSection.hidden = true;
     }
 }
+
 
 // ==========================================
 // 13. ВЫХОД ИЗ АККАУНТА
@@ -689,8 +684,6 @@ async function loadComparisons() {
             "<p>Не удалось загрузить сравнения.</p>";
     }
 }
-
-
 // ==========================================
 // 15. КУРС ЕВРО
 // ==========================================
