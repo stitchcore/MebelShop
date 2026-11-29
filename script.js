@@ -32,6 +32,7 @@ const categoryNames = {
 
 let allProducts = [];
 
+
 // ==========================================
 // 2. ОБЩИЕ ФУНКЦИИ
 // ==========================================
@@ -91,6 +92,7 @@ async function apiRequest(url, options = {}) {
     return data;
 }
 
+
 // ==========================================
 // 3. ПРЕОБРАЗОВАНИЕ ТОВАРОВ
 // ==========================================
@@ -110,6 +112,7 @@ function convertProduct(item, index = 0) {
     };
 }
 
+
 // ==========================================
 // 4. ЗАГРУЗКА ТОВАРОВ
 // ==========================================
@@ -127,6 +130,7 @@ async function loadProducts() {
         renderProductPage();
 
         return allProducts;
+
     } catch (error) {
         console.error("Ошибка загрузки товаров:", error);
 
@@ -140,6 +144,7 @@ async function loadProducts() {
         return [];
     }
 }
+
 
 // ==========================================
 // 5. КАРТОЧКА ТОВАРА
@@ -184,6 +189,7 @@ function createProductCard(product) {
     `;
 }
 
+
 // ==========================================
 // 6. ПОПУЛЯРНЫЕ ТОВАРЫ НА ГЛАВНОЙ
 // ==========================================
@@ -193,13 +199,13 @@ function renderPopularProducts() {
 
     if (!container) return;
 
-    // Показываем первые три товара каталога.
     const popular = allProducts.slice(0, 3);
 
     container.innerHTML = popular
         .map(product => createProductCard(product))
         .join("");
 }
+
 
 // ==========================================
 // 7. КАТАЛОГ
@@ -313,20 +319,24 @@ function initCatalogFilters() {
             });
 
             if (maxPrice) maxPrice.value = maxPrice.max || "";
+
             if (priceValue && maxPrice) {
                 priceValue.textContent = formatPrice(maxPrice.value);
             }
 
             const maxWidth = document.getElementById("maxWidth");
+
             if (maxWidth) maxWidth.value = maxWidth.max || "";
 
             const sort = document.getElementById("sortSelect");
+
             if (sort) sort.value = "";
 
             renderCatalog();
         });
     }
 }
+
 
 // ==========================================
 // 8. СТРАНИЦА ОТДЕЛЬНОГО ТОВАРА
@@ -375,6 +385,7 @@ function renderProductPage() {
         </div>
     `;
 }
+
 
 // ==========================================
 // 9. ПОДБОР ТЕХНИКИ ПО ГАБАРИТАМ
@@ -428,6 +439,7 @@ function initDimensionCheck() {
     });
 }
 
+
 // ==========================================
 // 10. РЕГИСТРАЦИЯ
 // ==========================================
@@ -459,11 +471,13 @@ function initRegistration() {
             });
 
             if (message) {
-                message.textContent = "Регистрация прошла успешно! Теперь войдите в аккаунт.";
+                message.textContent =
+                    "Регистрация прошла успешно! Теперь войдите в аккаунт.";
                 message.style.color = "green";
             }
 
             form.reset();
+
         } catch (error) {
             if (message) {
                 message.textContent = error.message;
@@ -472,6 +486,7 @@ function initRegistration() {
         }
     });
 }
+
 
 // ==========================================
 // 11. ВХОД
@@ -510,6 +525,7 @@ function initLogin() {
             }
 
             form.reset();
+
         } catch (error) {
             if (message) {
                 message.textContent = error.message;
@@ -519,11 +535,15 @@ function initLogin() {
     });
 }
 
+
 // ==========================================
 // 12. ЛИЧНЫЙ КАБИНЕТ
 // ==========================================
 
 async function loadProfile() {
+    const authForms = document.querySelector("#authSection .auth-forms");
+    const profileSection = document.getElementById("profileSection");
+
     if (!getToken()) {
         showAuthForms();
         return;
@@ -534,10 +554,10 @@ async function loadProfile() {
             headers: getAuthHeaders()
         });
 
-        const authForms = document.querySelector("#authSection .auth-forms");
-        const profileSection = document.getElementById("profileSection");
+        if (authForms) {
+            authForms.style.display = "none";
+        }
 
-        if (authForms) authForms.style.display = "none";
         if (profileSection) {
             profileSection.hidden = false;
             profileSection.style.display = "block";
@@ -550,7 +570,10 @@ async function loadProfile() {
         if (email) email.textContent = user.email;
 
         await loadComparisons();
+
     } catch (error) {
+        console.error("Ошибка загрузки профиля:", error);
+
         localStorage.removeItem("access_token");
         showAuthForms();
     }
@@ -560,21 +583,29 @@ function showAuthForms() {
     const authForms = document.querySelector("#authSection .auth-forms");
     const profileSection = document.getElementById("profileSection");
 
-    if (authForms) authForms.style.display = "flex";
+    if (authForms) {
+        authForms.style.display = "flex";
+    }
 
     if (profileSection) {
         profileSection.style.display = "none";
         profileSection.hidden = true;
     }
 }
+
+
 // ==========================================
-// 13. ВЫХОД
+// 13. ВЫХОД ИЗ АККАУНТА
 // ==========================================
 
 function initLogout() {
     const button = document.getElementById("logoutButton");
 
-    if (!button) return;
+    if (!button || button.dataset.logoutInitialized === "true") {
+        return;
+    }
+
+    button.dataset.logoutInitialized = "true";
 
     button.addEventListener("click", async () => {
         try {
@@ -582,14 +613,17 @@ function initLogout() {
                 method: "POST",
                 headers: getAuthHeaders()
             });
+
         } catch (error) {
-            console.warn("Не удалось завершить сессию на сервере", error);
+            console.warn("Ошибка завершения сессии:", error);
         }
 
         localStorage.removeItem("access_token");
+
         showAuthForms();
     });
 }
+
 
 // ==========================================
 // 14. СРАВНЕНИЕ ТОВАРОВ
@@ -614,7 +648,9 @@ async function addToComparison(productId) {
         });
 
         alert("Товар добавлен в сравнение!");
+
         await loadComparisons();
+
     } catch (error) {
         alert(error.message);
     }
@@ -631,7 +667,8 @@ async function loadComparisons() {
         });
 
         if (!comparisons.length) {
-            container.innerHTML = "<p>У вас пока нет сохранённых сравнений.</p>";
+            container.innerHTML =
+                "<p>У вас пока нет сохранённых сравнений.</p>";
             return;
         }
 
@@ -647,10 +684,15 @@ async function loadComparisons() {
                 `).join("")}
             </div>
         `).join("");
+
     } catch (error) {
-        container.innerHTML = "<p>Не удалось загрузить сравнения.</p>";
+        console.error("Ошибка загрузки сравнений:", error);
+
+        container.innerHTML =
+            "<p>Не удалось загрузить сравнения.</p>";
     }
 }
+
 
 // ==========================================
 // 15. КУРС ЕВРО
@@ -678,9 +720,9 @@ async function loadCurrency() {
 
     } catch (error) {
         rateElement.textContent = "Курс временно недоступен";
-
     }
 }
+
 
 // ==========================================
 // 16. ФОРМА ОБРАТНОЙ СВЯЗИ
@@ -735,6 +777,7 @@ function initContactForm() {
     });
 }
 
+
 // ==========================================
 // 17. ЗАПУСК ВСЕХ ФУНКЦИЙ
 // ==========================================
@@ -752,73 +795,3 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     loadCurrency();
 });
-
-/* ==========================================
-   ЛИЧНЫЙ КАБИНЕТ
-========================================== */
-
-#authSection [hidden] {
-    display: none !important;
-}
-
-#profileSection {
-    width: 100%;
-    max-width: 850px;
-    margin: 30px auto 0;
-    padding: 30px;
-    box-sizing: border-box;
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-}
-
-#profileSection h3 {
-    margin: 0 0 18px;
-}
-
-#profileSection p {
-    margin: 12px 0;
-    line-height: 1.6;
-}
-
-#userComparisons {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    margin: 20px 0;
-}
-
-#userComparisons .comparison-card {
-    padding: 18px;
-    background: #f7f7f7;
-    border-radius: 12px;
-    box-sizing: border-box;
-    overflow-wrap: anywhere;
-}
-
-#userComparisons .comparison-card h3 {
-    margin-bottom: 12px;
-}
-
-#profileSection #logoutButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 20px;
-    padding: 12px 26px;
-    min-height: 44px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-@media (max-width: 600px) {
-    #profileSection {
-        padding: 20px 15px;
-    }
-
-    #profileSection #logoutButton {
-        width: 100%;
-    }
-}
-
