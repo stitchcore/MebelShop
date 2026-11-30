@@ -2,10 +2,7 @@ const API_URL = location.protocol === "file:"
     ? "http://127.0.0.1:8001"
     : "https://mebelshop-ylod.onrender.com";
 
-
-// ==========================================
 // 1. НАСТРОЙКИ И ИЗОБРАЖЕНИЯ
-// ==========================================
 
 const imagePaths = {
     oven: [
@@ -32,9 +29,7 @@ const categoryNames = {
 let allProducts = [];
 
 
-// ==========================================
 // 2. ОБЩИЕ ФУНКЦИИ
-// ==========================================
 
 function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -91,10 +86,7 @@ async function apiRequest(url, options = {}) {
     return data;
 }
 
-
-// ==========================================
 // 3. ПРЕОБРАЗОВАНИЕ ТОВАРОВ
-// ==========================================
 
 function convertProduct(item, index = 0) {
     return {
@@ -112,9 +104,7 @@ function convertProduct(item, index = 0) {
 }
 
 
-// ==========================================
 // 4. ЗАГРУЗКА ТОВАРОВ
-// ==========================================
 
 async function loadProducts() {
     try {
@@ -145,9 +135,7 @@ async function loadProducts() {
 }
 
 
-// ==========================================
 // 5. КАРТОЧКА ТОВАРА
-// ==========================================
 
 function createProductCard(product) {
     return `
@@ -189,9 +177,7 @@ function createProductCard(product) {
 }
 
 
-// ==========================================
 // 6. ПОПУЛЯРНЫЕ ТОВАРЫ НА ГЛАВНОЙ
-// ==========================================
 
 function renderPopularProducts() {
     const container = document.getElementById("popularProducts");
@@ -204,11 +190,7 @@ function renderPopularProducts() {
         .map(product => createProductCard(product))
         .join("");
 }
-
-
-// ==========================================
 // 7. КАТАЛОГ
-// ==========================================
 
 function renderCatalog() {
     const container = document.getElementById("productGrid");
@@ -335,9 +317,9 @@ function initCatalogFilters() {
         });
     }
 }
-// ==========================================
+
 // 8. СТРАНИЦА ОТДЕЛЬНОГО ТОВАРА
-// ==========================================
+
 
 function renderProductPage() {
     const container = document.getElementById("productDetails");
@@ -384,9 +366,8 @@ function renderProductPage() {
 }
 
 
-// ==========================================
 // 9. ПОДБОР ТЕХНИКИ ПО ГАБАРИТАМ
-// ==========================================
+
 
 function initDimensionCheck() {
     const form = document.getElementById("checkForm");
@@ -437,9 +418,7 @@ function initDimensionCheck() {
 }
 
 
-// ==========================================
 // 10. РЕГИСТРАЦИЯ
-// ==========================================
 
 function initRegistration() {
     const form = document.getElementById("registerForm");
@@ -485,9 +464,8 @@ function initRegistration() {
 }
 
 
-// ==========================================
 // 11. ВХОД
-// ==========================================
+
 
 function initLogin() {
     const form = document.getElementById("loginForm");
@@ -531,9 +509,7 @@ function initLogin() {
         }
     });
 }
-// ==========================================
 // 12. ЛИЧНЫЙ КАБИНЕТ
-// ==========================================
 
 async function loadProfile() {
     const authForms = document.querySelector("#authSection .auth-forms");
@@ -586,9 +562,7 @@ function showAuthForms() {
 }
 
 
-// ==========================================
 // 13. ВЫХОД ИЗ АККАУНТА
-// ==========================================
 
 function initLogout() {
     const button = document.getElementById("logoutButton");
@@ -617,9 +591,7 @@ function initLogout() {
 }
 
 
-// ==========================================
 // 14. СРАВНЕНИЕ ТОВАРОВ
-// ==========================================
 
 async function addToComparison(productId) {
     if (!getToken()) {
@@ -684,9 +656,9 @@ async function loadComparisons() {
             "<p>Не удалось загрузить сравнения.</p>";
     }
 }
-// ==========================================
+
 // 15. КУРС ЕВРО
-// ==========================================
+
 
 async function loadCurrency() {
     const rateElement = document.getElementById("exchangeRate");
@@ -714,9 +686,7 @@ async function loadCurrency() {
 }
 
 
-// ==========================================
 // 16. ФОРМА ОБРАТНОЙ СВЯЗИ
-// ==========================================
 
 function initContactForm() {
     const form = document.getElementById("contactForm");
@@ -768,9 +738,7 @@ function initContactForm() {
 }
 
 
-// ==========================================
 // 17. ЗАПУСК ВСЕХ ФУНКЦИЙ
-// ==========================================
 
 document.addEventListener("DOMContentLoaded", async () => {
     initCatalogFilters();
